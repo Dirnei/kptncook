@@ -1,0 +1,29 @@
+{
+  "name": "kptncook",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    // Keep the virtualenv and caches out of the bind-mounted checkout, which
+    // also keeps slow (Windows) mounts out of the bytecode cache path.
+    "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venv",
+    "PYTHONPYCACHEPREFIX": "/home/vscode/.cache/pycache",
+    "MYPY_CACHE_DIR": "/home/vscode/.cache/mypy",
+    "RUFF_CACHE_DIR": "/home/vscode/.cache/ruff",
+    "UV_PYTHON_PREFERENCE": "only-system",
+    "UV_LINK_MODE": "copy"
+  },
+  "postCreateCommand": "uv sync --frozen",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/.venv/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff"
+      ]
+    }
+  }
+}

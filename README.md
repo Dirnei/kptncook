@@ -1370,6 +1370,9 @@ coding-agent assisted maintenance.
 - Install uv if not already installed
 - Install just if not already installed
 
+Or checkout/open the repository in the dev container (`.devcontainer/`), which brings
+Python, uv and just and runs `uv sync --frozen`
+
 Install the development environment:
 ```shell
 $ uv sync
